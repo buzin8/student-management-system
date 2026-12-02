@@ -6,7 +6,7 @@ USE school_db;
 
 CREATE TABLE IF NOT EXISTS students (
     id       INT AUTO_INCREMENT PRIMARY KEY,
-    roll_no  INT          NOT NULL UNIQUE AUTO_INCREMENT,
+    roll_no  INT          NOT NULL  AUTO_INCREMENT,
     name     VARCHAR(100) NOT NULL,
     section  CHAR(1)      NOT NULL,
     stream   VARCHAR(20)  NOT NULL,
