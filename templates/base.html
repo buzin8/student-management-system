@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: "Segoe UI", Arial, sans-serif; background: #f2f4f8; margin: 0; color: #222; }
+        header { background: #2c3e8f; color: #fff; padding: 16px 24px; }
+        header a { color: #fff; text-decoration: none; font-size: 20px; font-weight: bold; }
+        .container { max-width: 900px; margin: 24px auto; background: #fff; padding: 24px;
+                     border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+        .flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
+        .flash.success { background: #e3f7e8; color: #1d6b34; }
+        .flash.error   { background: #fde8e8; color: #9b1c1c; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+        th { background: #f7f8fb; }
+        .btn { display: inline-block; padding: 7px 14px; border-radius: 5px; border: none;
+               text-decoration: none; cursor: pointer; font-size: 14px; }
+        .btn-primary { background: #2c3e8f; color: #fff; }
+        .btn-edit    { background: #f0b429; color: #222; }
+        .btn-delete  { background: #d64545; color: #fff; }
+        .btn-grey    { background: #ccc; color: #222; }
+        .toolbar { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        input, select { padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        form.inline { display: inline; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-weight: 600; margin-bottom: 4px; }
+        .field input, .field select { width: 100%; }
+    </style>
+</head>
+<body>
+    <header><a href="{{ url_for('index') }}">🎓 Student Management System</a></header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

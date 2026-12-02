@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h2>{{ title }}</h2>
+
+{# action="" posts back to the same URL (/add or /edit/<id>) #}
+<form method="post" action="">
+    <div class="field">
+        <label>Roll No</label>
+        <input type="number" name="roll_no" min="1" value="{{ student.roll_no if student else '' }}" required>
+    </div>
+    <div class="field">
+        <label>Name</label>
+        <input type="text" name="name" value="{{ student.name if student else '' }}" required>
+    </div>
+    <div class="field">
+        <label>Section</label>
+        <input type="text" name="section" maxlength="1" value="{{ student.section if student else '' }}" required>
+    </div>
+    <div class="field">
+        <label>Stream</label>
+        <select name="stream" required>
+            <option value="">-- choose --</option>
+            {% for st in streams %}
+                <option value="{{ st }}" {% if student and student.stream == st %}selected{% endif %}>{{ st }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="field">
+        <label>Marks (0-100)</label>
+        <input type="number" name="marks" min="0" max="100" value="{{ student.marks if student else '' }}" required>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-grey" href="{{ url_for('index') }}">Cancel</a>
+</form>
+{% endblock %}
