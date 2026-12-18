@@ -1,4 +1,8 @@
 .env
+.env.*
+!.env.example
+.vercel/
+students.db
 __pycache__/
 *.py[cod]
 .venv/
